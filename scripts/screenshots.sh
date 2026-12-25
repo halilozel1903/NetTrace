@@ -3,6 +3,28 @@
 # Usage: scripts/screenshots.sh <Scheme> <bundle id> <scene> [<scene> ...]
 set -euo pipefail
 
+# A simulator call can hang on a fresh runner. Every simctl call gets a time limit and is tried again when it runs out,
+# and a boot that never finishes is retried once from a clean shutdown.
+limit() { perl -e 'alarm shift; exec @ARGV or die "$!"' "$@"; }
+xcrun() {
+  if [ "${1:-}" != simctl ]; then command xcrun "$@"; return; fi
+  if [ "${2:-}" != bootstatus ]; then
+    local attempt status=0
+    for attempt in 1 2 3; do
+      status=0
+      limit 180 /usr/bin/xcrun "$@" || status=$?
+      [ "$status" -eq 142 ] || return "$status" # 142: stopped by the time limit
+      echo "$(date +%T) no answer to: simctl ${*:2}" >&2
+    done
+    return "$status"
+  fi
+  echo "$(date +%T) waiting for the simulator to boot" >&2
+  limit 420 /usr/bin/xcrun "$@" && return
+  echo "$(date +%T) the simulator did not boot in time, starting it again" >&2
+  limit 60 /usr/bin/xcrun simctl shutdown "$3" || true
+  limit 420 /usr/bin/xcrun "$@"
+}
+
 SCHEME="$1"; BUNDLE_ID="$2"; shift 2
 OUT="docs/screenshots"
 mkdir -p "$OUT"

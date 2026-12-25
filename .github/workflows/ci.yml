@@ -60,6 +60,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: example
     runs-on: xcode-27
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
