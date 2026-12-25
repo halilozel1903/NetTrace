@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/NetTrace/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/NetTrace/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
@@ -24,7 +24,7 @@ ContentView()
 
 ## Screenshots
 
-Captured from the example app on an iOS 26 simulator by CI, with fixed sample data.
+Captured from the example app on an iOS 27 simulator by CI, with fixed sample data.
 
 | | Request list | Response detail |
 | :---: | :---: | :---: |
@@ -41,7 +41,7 @@ Captured from the example app on an iOS 26 simulator by CI, with fixed sample da
 - **cURL export**: share or copy any request as a `curl` command to repeat it in the terminal.
 - **Redaction by default**: `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie` values are replaced before they reach the store. Add your own header names.
 - **Bounded memory**: bodies are cut at 256 KB (the full size is still shown) and the store keeps the last 500 requests. Both are configurable.
-- **Shake to open** or a **floating button** with the request count, which uses Liquid Glass on iOS 26.
+- **Shake to open** or a **floating button** with the request count, which uses Liquid Glass on iOS 26+.
 - **Pure, tested logic**: cURL building, redaction, JSON formatting, filtering and size / duration formatting are covered by Swift Testing.
 - **Swift 6 strict concurrency**, `@Observable`, zero dependencies.
 
@@ -57,7 +57,7 @@ or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/NetTrace", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/NetTrace", from: "1.1.0")
 ]
 ```
 
@@ -187,7 +187,7 @@ NetTraceView(store: store)
 
 A request body set with `httpBody` usually reaches a URL protocol as a stream. NetTrace reads that stream once and forwards the bytes, so the server receives the same body.
 
-| | iOS 26 / macOS 26 | iOS 17 – 18 / macOS 14 – 15 |
+| | iOS 26+ / macOS 26+ | iOS 17 – 18 / macOS 14 – 15 |
 | --- | --- | --- |
 | Floating button | Interactive `glassEffect` | `.regularMaterial` |
 | Shake to open | Yes (iOS) | Yes (iOS) |
@@ -205,7 +205,7 @@ open NetTraceDemo.xcodeproj
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ / macOS 14+ (Liquid Glass automatically on 26+)
 
 ## Contributing
